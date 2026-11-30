@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.37.0",
-    "@iobroker/testing": "^6.3.3",
+    "@iobroker/testing": "^6.3.4",
     "@types/chai": "^5.2.2",
     "@types/chai-as-promised": "^8.0.2",
     "@types/mocha": "^10.0.10",
