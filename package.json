@@ -1,6 +1,6 @@
 {
   "name": "iobroker.sungrow-wifi-v31-local",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Reads Sungrow string inverters locally via Modbus TCP of the WiFi dongle (incl. Sungrow encryption)",
   "author": {
     "name": "Exc3pt10n",
