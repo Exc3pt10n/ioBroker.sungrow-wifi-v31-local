@@ -84,6 +84,9 @@ Development notes: [DEVELOPMENT.md](DEVELOPMENT.md)
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.6.1 (2026-12-07)
+- (Exc3pt10n) Updated dependencies (security fixes for cross-spawn and node-forge)
+
 ### 0.6.0 (2026-11-26)
 - (Exc3pt10n) **Breaking:** The adapter is now distributed via npm; installing from GitHub is no longer supported
 - (Exc3pt10n) **Breaking:** Data point names, log messages and the texts in `inverter.workStateText` are now English (e.g. `Running` instead of `Betrieb`); adjust scripts that compare these texts

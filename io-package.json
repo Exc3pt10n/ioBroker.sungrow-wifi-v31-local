@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "sungrow-wifi-v31-local",
-    "version": "0.6.0",
+    "version": "0.6.1",
     "news": {
+      "0.6.1": {
+        "en": "Updated dependencies (security fixes for cross-spawn and node-forge)",
+        "de": "Abhängigkeiten aktualisiert (Sicherheitskorrekturen für cross-spawn und node-forge)",
+        "ru": "Обновлены зависимости (исправления безопасности для cross-spawn и node-forge)",
+        "pt": "Dependências atualizadas (correções de segurança para cross-spawn e node-forge)",
+        "nl": "Afhankelijkheden bijgewerkt (beveiligingsoplossingen voor cross-spawn en node-forge)",
+        "fr": "Dépendances mises à jour (correctifs de sécurité pour cross-spawn et node-forge)",
+        "it": "Dipendenze aggiornate (correzioni di sicurezza per cross-spawn e node-forge)",
+        "es": "Dependencias actualizadas (correcciones de seguridad para cross-spawn y node-forge)",
+        "pl": "Zaktualizowano zależności (poprawki bezpieczeństwa dla cross-spawn i node-forge)",
+        "uk": "Оновлено залежності (виправлення безпеки для cross-spawn і node-forge)",
+        "zh-cn": "更新依赖项（修复 cross-spawn 和 node-forge 的安全问题）"
+      },
       "0.6.0": {
         "en": "Breaking: published on npm; all texts, data point names and work state texts are now English; requires js-controller 6.0.11 and admin 7.6.20; settings translated into all languages; interval, port and slave ID are validated",
         "de": "Breaking: Veröffentlichung auf npm; alle Texte, Datenpunktnamen und Betriebszustände sind jetzt englisch; erfordert js-controller 6.0.11 und Admin 7.6.20; Einstellungen in alle Sprachen übersetzt; Intervall, Port und Slave-ID werden geprüft",
