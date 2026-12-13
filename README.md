@@ -21,9 +21,7 @@ Tested with a **SG3K6-D** and WiFi dongle firmware WiFi V31_001_247.
 
 ## Installation
 
-Install the adapter in the ioBroker admin from the adapter list or with
-*Adapters → Install from custom URL → npm* and the package name `iobroker.sungrow-wifi-v31-local`.
-Then create an instance.
+Install the adapter in the ioBroker admin from the adapter list, then create an instance.
 
 ## Configuration
 
@@ -84,6 +82,11 @@ Development notes: [DEVELOPMENT.md](DEVELOPMENT.md)
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.6.2 (2026-12-13)
+- (Exc3pt10n) Socket timeouts use the adapter timers, so no timer survives stopping the instance
+- (Exc3pt10n) Admin texts moved to translation files (admin/i18n), layout fixed for small screens
+- (Exc3pt10n) Removed duplicate test dependencies already contained in @iobroker/testing
+
 ### 0.6.1 (2026-12-07)
 - (Exc3pt10n) Updated dependencies (security fixes for cross-spawn and node-forge)
 

@@ -1,0 +1,14 @@
+{
+  "Modbus TCP (WiFi dongle)": "Modbus TCP (WiFi-модуль)",
+  "IP address of the WiFi dongle": "IP-адреса WiFi-модуля",
+  "Assign a fixed address in your router": "Призначте фіксовану адресу в роутері",
+  "Port": "Порт",
+  "Slave ID": "Slave ID",
+  "Default 1": "Типово 1",
+  "Encryption": "Шифрування",
+  "Detect automatically": "Визначати автоматично",
+  "Always encrypted": "Завжди зашифровано",
+  "Off (standard Modbus)": "Вимкнено (стандартний Modbus)",
+  "Poll interval (seconds)": "Інтервал опитування (секунди)",
+  "Keep connection open (otherwise disconnect after each poll so that other programs can access the dongle)": "Тримати з’єднання відкритим (інакше від’єднуватися після кожного опитування, щоб інші програми мали доступ до модуля)"
+}

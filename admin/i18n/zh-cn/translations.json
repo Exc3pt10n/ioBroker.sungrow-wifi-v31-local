@@ -1,0 +1,14 @@
+{
+  "Modbus TCP (WiFi dongle)": "Modbus TCP（WiFi 模块）",
+  "IP address of the WiFi dongle": "WiFi 模块的 IP 地址",
+  "Assign a fixed address in your router": "请在路由器中分配固定地址",
+  "Port": "端口",
+  "Slave ID": "从站 ID",
+  "Default 1": "默认 1",
+  "Encryption": "加密",
+  "Detect automatically": "自动检测",
+  "Always encrypted": "始终加密",
+  "Off (standard Modbus)": "关闭（标准 Modbus）",
+  "Poll interval (seconds)": "轮询间隔（秒）",
+  "Keep connection open (otherwise disconnect after each poll so that other programs can access the dongle)": "保持连接（否则每次轮询后断开，以便其他程序访问该模块）"
+}

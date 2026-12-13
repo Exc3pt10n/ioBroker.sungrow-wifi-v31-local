@@ -1,0 +1,14 @@
+{
+  "Modbus TCP (WiFi dongle)": "Modbus TCP (dongle WiFi)",
+  "IP address of the WiFi dongle": "Dirección IP del dongle WiFi",
+  "Assign a fixed address in your router": "Asigne una dirección fija en el router",
+  "Port": "Puerto",
+  "Slave ID": "Slave ID",
+  "Default 1": "Predeterminado 1",
+  "Encryption": "Cifrado",
+  "Detect automatically": "Detectar automáticamente",
+  "Always encrypted": "Siempre cifrado",
+  "Off (standard Modbus)": "Desactivado (Modbus estándar)",
+  "Poll interval (seconds)": "Intervalo de consulta (segundos)",
+  "Keep connection open (otherwise disconnect after each poll so that other programs can access the dongle)": "Mantener la conexión abierta (si no, desconectar tras cada consulta para que otros programas puedan acceder al dongle)"
+}
