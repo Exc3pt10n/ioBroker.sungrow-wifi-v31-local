@@ -47,6 +47,11 @@ class SungrowWifiV31Local extends utils.Adapter {
             unitId: intInRange(c.unitId, 0, 247, 1),
             timeout: 5000,
             encryption: ['auto', 'on', 'off'].includes(c.encryption) ? c.encryption : 'auto',
+            // adapter timers: cleared automatically on unload
+            timers: {
+                setTimeout: (cb, ms) => this.setTimeout(cb, ms),
+                clearTimeout: t => this.clearTimeout(t),
+            },
         });
         // Validated here as well, not only in the admin UI: 5 s ... 1 h
         this.interval = intInRange(c.interval, MIN_INTERVAL_S, MAX_INTERVAL_S, 30) * 1000;

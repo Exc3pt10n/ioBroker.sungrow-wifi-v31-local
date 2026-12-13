@@ -1,0 +1,14 @@
+{
+  "Modbus TCP (WiFi dongle)": "Modbus TCP (WLAN-Stick)",
+  "IP address of the WiFi dongle": "IP-Adresse des WLAN-Sticks",
+  "Assign a fixed address in your router": "Im Router fest zuweisen",
+  "Port": "Port",
+  "Slave ID": "Slave-ID",
+  "Default 1": "Standard 1",
+  "Encryption": "Verschlüsselung",
+  "Detect automatically": "Automatisch erkennen",
+  "Always encrypted": "Immer verschlüsselt",
+  "Off (standard Modbus)": "Aus (Standard-Modbus)",
+  "Poll interval (seconds)": "Abfrageintervall (Sekunden)",
+  "Keep connection open (otherwise disconnect after each poll so that other programs can access the dongle)": "Verbindung offen halten (sonst nach jeder Abfrage trennen, damit andere Programme zugreifen können)"
+}

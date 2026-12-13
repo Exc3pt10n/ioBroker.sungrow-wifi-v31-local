@@ -1,0 +1,14 @@
+{
+  "Modbus TCP (WiFi dongle)": "Modbus TCP (wifi-dongle)",
+  "IP address of the WiFi dongle": "IP-adres van de wifi-dongle",
+  "Assign a fixed address in your router": "Wijs een vast adres toe in de router",
+  "Port": "Poort",
+  "Slave ID": "Slave-ID",
+  "Default 1": "Standaard 1",
+  "Encryption": "Versleuteling",
+  "Detect automatically": "Automatisch detecteren",
+  "Always encrypted": "Altijd versleuteld",
+  "Off (standard Modbus)": "Uit (standaard Modbus)",
+  "Poll interval (seconds)": "Pollinginterval (seconden)",
+  "Keep connection open (otherwise disconnect after each poll so that other programs can access the dongle)": "Verbinding openhouden (anders na elke poll verbreken zodat andere programma’s de dongle kunnen gebruiken)"
+}

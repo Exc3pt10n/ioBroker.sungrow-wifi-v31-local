@@ -16,9 +16,7 @@ Getestet mit einem **SG3K6-D** und WLAN-Stick mit Firmware WiFi V31_001_247.
 
 ## Installation
 
-In der ioBroker-Admin-Oberfläche aus der Adapterliste oder über
-*Adapter → Installieren aus eigener URL → npm* mit dem Paketnamen `iobroker.sungrow-wifi-v31-local`.
-Danach eine Instanz anlegen.
+Den Adapter in der ioBroker-Admin-Oberfläche aus der Adapterliste installieren und danach eine Instanz anlegen.
 
 ## Konfiguration
 

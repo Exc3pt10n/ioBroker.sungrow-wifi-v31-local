@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "sungrow-wifi-v31-local",
-    "version": "0.6.1",
+    "version": "0.6.2",
     "news": {
+      "0.6.2": {
+        "en": "Socket timeouts use the adapter timers; admin texts moved to translation files; layout fixes",
+        "de": "Socket-Timeouts nutzen die Adapter-Timer; Admin-Texte in Übersetzungsdateien verschoben; Layout-Korrekturen",
+        "ru": "Тайм-ауты сокета используют таймеры адаптера; тексты админки перенесены в файлы перевода; исправления разметки",
+        "pt": "Os tempos limite do socket usam os temporizadores do adaptador; textos do admin movidos para ficheiros de tradução; correções de layout",
+        "nl": "Socket-time-outs gebruiken de adaptertimers; admin-teksten verplaatst naar vertaalbestanden; lay-outcorrecties",
+        "fr": "Les délais du socket utilisent les minuteurs de l’adaptateur ; textes de l’admin déplacés dans des fichiers de traduction ; corrections de mise en page",
+        "it": "I timeout del socket usano i timer dell’adattatore; testi dell’admin spostati nei file di traduzione; correzioni del layout",
+        "es": "Los tiempos de espera del socket usan los temporizadores del adaptador; textos del admin movidos a archivos de traducción; correcciones de diseño",
+        "pl": "Limity czasu gniazda używają timerów adaptera; teksty panelu przeniesione do plików tłumaczeń; poprawki układu",
+        "uk": "Тайм-аути сокета використовують таймери адаптера; тексти адмінки перенесено у файли перекладу; виправлення розмітки",
+        "zh-cn": "套接字超时使用适配器定时器；管理界面文本移至翻译文件；布局修正"
+      },
       "0.6.1": {
         "en": "Updated dependencies (security fixes for cross-spawn and node-forge)",
         "de": "Abhängigkeiten aktualisiert (Sicherheitskorrekturen für cross-spawn und node-forge)",
