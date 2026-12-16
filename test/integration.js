@@ -45,6 +45,40 @@ tests.integration(path.join(__dirname, ".."), {
       });
     }
 
+    suite("Restart and unload", (getHarness) => {
+      let dongle;
+      before(async () => {
+        dongle = await startDongle({ encrypted: true, port: PORT + 5 });
+      });
+      after(() => dongle && dongle.close());
+
+      it("keeps names changed by the user and opens no connection after unload", async function () {
+        this.timeout(90000);
+        const harness = getHarness();
+        const id = "sungrow-wifi-v31-local.0.inverter.activePower";
+        // object from an older version, renamed by the user
+        await harness.objects.setObjectAsync(id, {
+          type: "state",
+          common: { name: "My PV power", type: "number", role: "value.power", read: true, write: false, unit: "W" },
+          native: {},
+        });
+        await harness.changeAdapterConfig("sungrow-wifi-v31-local", {
+          native: { host: "127.0.0.1", port: PORT + 5, unitId: 1, encryption: "auto", interval: 5 },
+        });
+        await harness.startAdapterAndWait();
+        await new Promise((r) => setTimeout(r, 3000));
+        const obj = await harness.objects.getObjectAsync(id);
+        chai.expect(obj.common.name).to.equal("My PV power");
+        chai.expect(obj.common.role).to.equal("value.power.active");
+
+        await harness.stopAdapter();
+        chai.expect((await harness.states.getStateAsync("sungrow-wifi-v31-local.0.info.connection")).val).to.equal(false);
+        const before = dongle.connections;
+        await new Promise((r) => setTimeout(r, 7000));
+        chai.expect(dongle.connections).to.equal(before);
+      });
+    });
+
     suite("Dongle unreachable", (getHarness) => {
       it("starts anyway and reports no connection", async function () {
         this.timeout(60000);

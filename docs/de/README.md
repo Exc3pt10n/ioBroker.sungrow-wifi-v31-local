@@ -75,7 +75,9 @@ Es darf kein anderer Modbus-Client gleichzeitig auf den Stick zugreifen, z. B. d
 Die Register stammen aus Sungrows Protokoll für String-Wechselrichter. Es sind Input-Register mit den dokumentierten
 Nummern; die Protokolladresse ist die Nummer minus 1. U32-Werte stehen mit dem niederwertigen Wort zuerst.
 
-Nachts ist der Wechselrichter aus und antwortet nicht. `info.connection` steht dann auf `false`, die letzten Werte bleiben erhalten.
+Nachts ist der Wechselrichter aus und antwortet nicht. `info.connection` steht dann auf `false`, die letzten Werte bleiben erhalten. Das wird einmal als Info protokolliert, nicht als Warnung.
+
+Namen von Datenpunkten, die du selbst geändert hast, behält der Adapter beim Neustart bei.
 
 ## Danksagung
 

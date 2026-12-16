@@ -82,6 +82,14 @@ Development notes: [DEVELOPMENT.md](DEVELOPMENT.md)
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.6.3 (2026-12-16)
+- (Exc3pt10n) Stopping the instance now also aborts a running poll and key handshake; info.connection is set to false
+- (Exc3pt10n) Names of data points changed by the user are kept on restart
+- (Exc3pt10n) More specific roles: value.energy.produced for the yields, value.power.active for the AC power, value.power for the nominal power
+- (Exc3pt10n) "No data from inverter" (e.g. at night) is logged as info instead of warning
+- (Exc3pt10n) A host consisting only of spaces is reported as missing
+- (Exc3pt10n) Documentation links in the admin (common.docs); test files are no longer part of the npm package
+
 ### 0.6.2 (2026-12-13)
 - (Exc3pt10n) Socket timeouts use the adapter timers, so no timer survives stopping the instance
 - (Exc3pt10n) Admin texts moved to translation files (admin/i18n), layout fixed for small screens
