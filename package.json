@@ -28,7 +28,7 @@
     "@iobroker/testing": "^6.3.4",
     "@types/node": "^22.20.8",
     "eslint": "^9.37.0",
-    "globals": "^14.0.0"
+    "globals": "^17.15.0"
   },
   "main": "main.js",
   "files": [
