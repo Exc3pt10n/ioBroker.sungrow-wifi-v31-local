@@ -3,8 +3,13 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: monthly
-    open-pull-requests-limit: 5
+      # weekly on Tuesday at a random time, to spread the load
+      interval: cron
+      cronjob: "37 4 * * 2"
+    # new versions are proposed only after 7 days (supply chain risk)
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 15
     groups:
       # eslint and @eslint/js must be updated together
       eslint:
@@ -19,4 +24,8 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      # monthly on the 12th at a random time
+      interval: cron
+      cronjob: "41 5 12 * *"
+    cooldown:
+      default-days: 7
