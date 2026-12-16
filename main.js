@@ -32,17 +32,19 @@ class SungrowWifiV31Local extends utils.Adapter {
         this.pollTimer = null;
         this.createdStates = new Set();
         this.online = null;
+        this.stopping = false;
     }
 
     async onReady() {
         await this.setStateAsync('info.connection', false, true);
         const c = this.config;
-        if (!c.host) {
+        const host = String(c.host || '').trim();
+        if (!host) {
             this.log.error('Please enter the IP address of the WiFi dongle in the instance settings.');
             return;
         }
         this.mb = new SungrowModbus({
-            host: String(c.host).trim(),
+            host,
             port: intInRange(c.port, 1, 65535, 502),
             unitId: intInRange(c.unitId, 0, 247, 1),
             timeout: 5000,
@@ -55,24 +57,40 @@ class SungrowWifiV31Local extends utils.Adapter {
         });
         // Validated here as well, not only in the admin UI: 5 s ... 1 h
         this.interval = intInRange(c.interval, MIN_INTERVAL_S, MAX_INTERVAL_S, 30) * 1000;
-        await this.extendObjectAsync('inverter', { type: 'channel', common: { name: 'Inverter' }, native: {} });
+        await this.ensureObject('inverter', 'channel', { name: 'Inverter' });
         await this.poll();
+    }
+
+    /**
+     * Create an object or update its definition. The name is only set on creation,
+     * so a name changed by the user is kept.
+     *
+     * @param {string} id
+     * @param {string} type
+     * @param {Record<string, any>} common
+     */
+    async ensureObject(id, type, common) {
+        const existing = await this.getObjectAsync(id);
+        const def = { ...common };
+        if (existing) {
+            delete def.name;
+        }
+        await this.extendObjectAsync(id, { type, common: def, native: {} });
     }
 
     async ensureState(id, common) {
         if (this.createdStates.has(id)) {
             return;
         }
-        await this.extendObjectAsync(id, {
-            type: 'state',
-            common: { read: true, write: false, ...common },
-            native: {},
-        });
+        await this.ensureObject(id, 'state', { read: true, write: false, ...common });
         this.createdStates.add(id);
     }
 
     async poll() {
         this.pollTimer = null;
+        if (this.stopping) {
+            return;
+        }
         let ok = false;
         try {
             const regs = await this.mb.readRegisters(4, DATA_BLOCK.start - 1, DATA_BLOCK.count);
@@ -92,12 +110,18 @@ class SungrowWifiV31Local extends utils.Adapter {
             await this.setStateAsync('info.lastUpdate', Date.now(), true);
             ok = true;
         } catch (err) {
-            // At night the inverter is unpowered and cannot answer: log once, not every poll
+            if (this.stopping) {
+                return; // unloaded while polling: no more states, connections or timers
+            }
+            // At night the inverter is unpowered and cannot answer: this is normal, log once, not every poll
             if (this.online !== false) {
-                this.log.warn(`No data from inverter (${this.mb.keyInfo || 'no handshake'}): ${err.message}`);
+                this.log.info(`No data from inverter (${this.mb.keyInfo || 'no handshake'}): ${err.message}`);
             } else {
                 this.log.debug(`Still no data: ${err.message}`);
             }
+        }
+        if (this.stopping) {
+            return;
         }
         if (this.online !== ok) {
             this.online = ok;
@@ -111,12 +135,15 @@ class SungrowWifiV31Local extends utils.Adapter {
 
     onUnload(callback) {
         try {
+            this.stopping = true;
             if (this.pollTimer) {
                 this.clearTimeout(this.pollTimer);
+                this.pollTimer = null;
             }
             if (this.mb) {
-                this.mb.close();
+                this.mb.stop(); // also aborts a running poll or key handshake
             }
+            this.setState('info.connection', false, true);
         } finally {
             callback();
         }

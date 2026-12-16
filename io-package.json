@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "sungrow-wifi-v31-local",
-    "version": "0.6.2",
+    "version": "0.6.3",
     "news": {
+      "0.6.3": {
+        "en": "Stopping the instance aborts a running poll; user-changed names are kept; more specific roles; missing data at night logged as info",
+        "de": "Beim Stoppen der Instanz wird eine laufende Abfrage abgebrochen; vom Benutzer geänderte Namen bleiben erhalten; genauere Rollen; fehlende Daten nachts als Info protokolliert",
+        "ru": "Остановка экземпляра прерывает текущий опрос; имена, изменённые пользователем, сохраняются; более точные роли; отсутствие данных ночью записывается как info",
+        "pt": "Parar a instância interrompe uma consulta em curso; nomes alterados pelo utilizador são mantidos; funções mais específicas; falta de dados à noite registada como info",
+        "nl": "Stoppen van de instantie breekt een lopende poll af; door de gebruiker gewijzigde namen blijven behouden; specifiekere rollen; ontbrekende data 's nachts als info gelogd",
+        "fr": "L’arrêt de l’instance interrompt une interrogation en cours ; les noms modifiés par l’utilisateur sont conservés ; rôles plus précis ; absence de données la nuit journalisée en info",
+        "it": "L’arresto dell’istanza interrompe un’interrogazione in corso; i nomi modificati dall’utente vengono mantenuti; ruoli più specifici; dati mancanti di notte registrati come info",
+        "es": "Detener la instancia interrumpe una consulta en curso; se conservan los nombres cambiados por el usuario; roles más específicos; falta de datos por la noche registrada como info",
+        "pl": "Zatrzymanie instancji przerywa trwające odpytywanie; nazwy zmienione przez użytkownika są zachowywane; dokładniejsze role; brak danych w nocy logowany jako info",
+        "uk": "Зупинка екземпляра перериває поточне опитування; змінені користувачем назви зберігаються; точніші ролі; відсутність даних уночі записується як info",
+        "zh-cn": "停止实例时会中止正在进行的轮询；保留用户修改的名称；更具体的角色；夜间无数据以 info 级别记录"
+      },
       "0.6.2": {
         "en": "Socket timeouts use the adapter timers; admin texts moved to translation files; layout fixes",
         "de": "Socket-Timeouts nutzen die Adapter-Timer; Admin-Texte in Übersetzungsdateien verschoben; Layout-Korrekturen",
@@ -88,6 +101,10 @@
     "enabled": true,
     "extIcon": "https://raw.githubusercontent.com/Exc3pt10n/ioBroker.sungrow-wifi-v31-local/main/admin/sungrow-wifi-v31-local.png",
     "readme": "https://github.com/Exc3pt10n/ioBroker.sungrow-wifi-v31-local/blob/main/README.md",
+    "docs": {
+      "en": "README.md",
+      "de": "docs/de/README.md"
+    },
     "loglevel": "info",
     "tier": 3,
     "mode": "daemon",

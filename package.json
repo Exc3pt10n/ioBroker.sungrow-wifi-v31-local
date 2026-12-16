@@ -1,6 +1,6 @@
 {
   "name": "iobroker.sungrow-wifi-v31-local",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Reads Sungrow string inverters locally via Modbus TCP of the WiFi dongle (incl. Sungrow encryption)",
   "author": {
     "name": "Exc3pt10n",
@@ -26,7 +26,7 @@
   "devDependencies": {
     "@eslint/js": "^9.37.0",
     "@iobroker/testing": "^6.3.4",
-    "@types/node": "^14.18.63",
+    "@types/node": "^22.20.8",
     "eslint": "^9.37.0",
     "globals": "^14.0.0"
   },
@@ -34,6 +34,7 @@
   "files": [
     "admin/",
     "lib/",
+    "!lib/*.test.js",
     "main.js",
     "io-package.json",
     "LICENSE",
