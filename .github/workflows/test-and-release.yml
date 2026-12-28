@@ -83,6 +83,10 @@ jobs:
                   os: ${{ matrix.os }}
 
     # After a release: publish the package from the GitHub release to npm (Trusted Publishing, no token)
+    # Deliberately a reusable workflow instead of an inline "ioBroker/testing-action-deploy@v1" step
+    # (repochecker W3017): that action deploys to the ioBroker repository branches, while this adapter
+    # is distributed via npm only (see CLAUDE.md). The publish step lives in
+    # Exc3pt10n/ioBroker-workflows/.github/workflows/npm-publish.yml.
     deploy:
         needs: [check-and-lint, adapter, adapter-tests]
         if: needs.adapter.outputs.released == 'true'
