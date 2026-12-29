@@ -82,6 +82,10 @@ Development notes: [DEVELOPMENT.md](DEVELOPMENT.md)
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.6.4 (2026-12-29)
+- (Exc3pt10n) Security update: `node-forge` in the runtime dependencies updated to 1.6.0 (high severity advisories)
+- (Exc3pt10n) Dependencies updated: `@iobroker/adapter-core` 3.5.0, `@iobroker/testing` 6.3.6, `globals` 17.15.1
+
 ### 0.6.3 (2026-12-16)
 - (Exc3pt10n) Stopping the instance now also aborts a running poll and key handshake; info.connection is set to false
 - (Exc3pt10n) Names of data points changed by the user are kept on restart
