@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "sungrow-wifi-v31-local",
-    "version": "0.6.3",
+    "version": "0.6.4",
     "news": {
+      "0.6.4": {
+        "en": "Security update: node-forge in the runtime dependencies updated to 1.6.0; dependencies updated (@iobroker/adapter-core 3.5.0, @iobroker/testing 6.3.6, globals 17.15.1)",
+        "de": "Sicherheitsupdate: node-forge in den Laufzeit-Abhängigkeiten auf 1.6.0 aktualisiert; Abhängigkeiten aktualisiert (@iobroker/adapter-core 3.5.0, @iobroker/testing 6.3.6, globals 17.15.1)",
+        "ru": "Обновление безопасности: node-forge в рабочих зависимостях обновлён до 1.6.0; зависимости обновлены (@iobroker/adapter-core 3.5.0, @iobroker/testing 6.3.6, globals 17.15.1)",
+        "pt": "Atualização de segurança: node-forge nas dependências de execução atualizado para 1.6.0; dependências atualizadas (@iobroker/adapter-core 3.5.0, @iobroker/testing 6.3.6, globals 17.15.1)",
+        "nl": "Beveiligingsupdate: node-forge in de runtime-afhankelijkheden bijgewerkt naar 1.6.0; afhankelijkheden bijgewerkt (@iobroker/adapter-core 3.5.0, @iobroker/testing 6.3.6, globals 17.15.1)",
+        "fr": "Mise à jour de sécurité : node-forge dans les dépendances d'exécution mis à jour vers 1.6.0 ; dépendances mises à jour (@iobroker/adapter-core 3.5.0, @iobroker/testing 6.3.6, globals 17.15.1)",
+        "it": "Aggiornamento di sicurezza: node-forge nelle dipendenze di esecuzione aggiornato alla 1.6.0; dipendenze aggiornate (@iobroker/adapter-core 3.5.0, @iobroker/testing 6.3.6, globals 17.15.1)",
+        "es": "Actualización de seguridad: node-forge en las dependencias de ejecución actualizado a 1.6.0; dependencias actualizadas (@iobroker/adapter-core 3.5.0, @iobroker/testing 6.3.6, globals 17.15.1)",
+        "pl": "Aktualizacja bezpieczeństwa: node-forge w zależnościach środowiska uruchomieniowego zaktualizowany do 1.6.0; zależności zaktualizowane (@iobroker/adapter-core 3.5.0, @iobroker/testing 6.3.6, globals 17.15.1)",
+        "uk": "Оновлення безпеки: node-forge у робочих залежностях оновлено до 1.6.0; залежності оновлено (@iobroker/adapter-core 3.5.0, @iobroker/testing 6.3.6, globals 17.15.1)",
+        "zh-cn": "安全更新：运行时依赖中的 node-forge 更新到 1.6.0；依赖已更新（@iobroker/adapter-core 3.5.0、@iobroker/testing 6.3.6、globals 17.15.1）"
+      },
       "0.6.3": {
         "en": "Stopping the instance aborts a running poll; user-changed names are kept; more specific roles; missing data at night logged as info",
         "de": "Beim Stoppen der Instanz wird eine laufende Abfrage abgebrochen; vom Benutzer geänderte Namen bleiben erhalten; genauere Rollen; fehlende Daten nachts als Info protokolliert",
