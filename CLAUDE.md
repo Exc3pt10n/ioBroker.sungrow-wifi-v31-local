@@ -61,8 +61,8 @@ Errors in the central workflow itself belong in `Exc3pt10n/ioBroker-workflows`.
 
 ## Distribution via npm
 
-The adapter is distributed via npm (`npm-package: true` in the central workflow), not (yet) via the ioBroker
-repository:
+The adapter is distributed via npm (`npm-package: true` in the central workflow) and is listed in the ioBroker
+repository (latest):
 
 - No `prepare` script; everything needed only for development is in `devDependencies`.
 - `common.nogit` is set in `io-package.json`; installation from GitHub (`tarball/main`, `tarball/release`) is no

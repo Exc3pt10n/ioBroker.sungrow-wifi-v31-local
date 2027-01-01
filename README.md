@@ -29,7 +29,7 @@ Install the adapter in the ioBroker admin from the adapter list, then create an 
 |---|---|
 | IP address | IP address of the WiFi dongle. Assign a fixed address in your router. |
 | Port / Slave ID | 502 / 1 |
-| Encryption | "Detect automatically" (default), "Always encrypted" or "Off" |
+| Encryption | "Detect automatically" (default), "Always encrypted" or "Off (standard Modbus)" |
 | Poll interval | Default 30 s, 5 s to 3600 s |
 | Keep connection open | Default off. Only enable it if no other program accesses the dongle. |
 
@@ -56,7 +56,19 @@ No other Modbus client may access the dongle at the same time, e.g. the ioBroker
 | `workState` / `workStateText` | 5038 | code / text |
 | `deviceTypeCode`, `nominalPower` | 5000, 5001 | –, kW |
 
-`workStateText` contains the work state as English text, e.g. `Running`, `Standby`, `Stopped`, `Derating` or `Fault`.
+`workStateText` contains the work state as English text:
+
+| Text | Meaning |
+|---|---|
+| `Running` / `Running with warning` | Normal operation / operation with a warning |
+| `Derating` | Reduced power |
+| `Dispatch run` | Power limited by the grid operator |
+| `Starting` | Starting up |
+| `Standby` / `Initial standby` | Standby / standby after switching on |
+| `Stopped` / `Key stop` | Stopped / stopped with the key |
+| `Emergency stop` | Emergency stop |
+| `Fault` / `Communication fault` | Fault / communication fault |
+| `Unknown (0x…)` | Code that the adapter does not know |
 
 `sungrow-wifi-v31-local.0.info.*`
 
@@ -69,6 +81,10 @@ The registers come from Sungrow's communication protocol for string inverters. T
 documented numbers; the protocol address is the number minus 1. U32 values have the low word first.
 
 At night the inverter is switched off and does not answer. `info.connection` is then `false`, the last values are kept.
+This is logged once as info, not as a warning. While the inverter does not answer, the adapter tries again every 60 seconds
+(or at the poll interval if that is longer).
+
+Names of data points that you changed yourself are kept when the adapter restarts.
 
 ## Credits
 
@@ -116,4 +132,4 @@ Older entries: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
 MIT License, see [LICENSE](LICENSE)
 
-Copyright (c) 2026 Exc3pt10n <kontakt@jansesoft.de>
+Copyright (c) 2026-2027 Exc3pt10n <kontakt@jansesoft.de>

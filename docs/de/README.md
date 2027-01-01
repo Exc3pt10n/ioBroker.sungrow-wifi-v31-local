@@ -24,7 +24,7 @@ Den Adapter in der ioBroker-Admin-Oberfläche aus der Adapterliste installieren 
 |---|---|
 | IP-Adresse | IP des WLAN-Sticks. Im Router fest zuweisen. |
 | Port / Slave-ID | 502 / 1 |
-| Verschlüsselung | „Automatisch erkennen“ (Standard), „Immer verschlüsselt“ oder „Aus“ |
+| Verschlüsselung | „Automatisch erkennen“ (Standard), „Immer verschlüsselt“ oder „Aus (Standard-Modbus)“ |
 | Abfrageintervall | Standard 30 s, 5 s bis 3600 s |
 | Verbindung offen halten | Standard aus. Nur einschalten, wenn kein anderes Programm auf den Stick zugreift. |
 
@@ -64,6 +64,7 @@ Es darf kein anderer Modbus-Client gleichzeitig auf den Stick zugreifen, z. B. d
 | `Stopped` / `Key stop` | Gestoppt / Gestoppt (Taste) |
 | `Emergency stop` | Notaus |
 | `Fault` / `Communication fault` | Fehler / Kommunikationsfehler |
+| `Unknown (0x…)` | Code, den der Adapter nicht kennt |
 
 `sungrow-wifi-v31-local.0.info.*`
 
@@ -76,6 +77,7 @@ Die Register stammen aus Sungrows Protokoll für String-Wechselrichter. Es sind 
 Nummern; die Protokolladresse ist die Nummer minus 1. U32-Werte stehen mit dem niederwertigen Wort zuerst.
 
 Nachts ist der Wechselrichter aus und antwortet nicht. `info.connection` steht dann auf `false`, die letzten Werte bleiben erhalten. Das wird einmal als Info protokolliert, nicht als Warnung.
+Solange der Wechselrichter nicht antwortet, versucht es der Adapter alle 60 Sekunden erneut (bei längerem Abfrageintervall in diesem Abstand).
 
 Namen von Datenpunkten, die du selbst geändert hast, behält der Adapter beim Neustart bei.
 
